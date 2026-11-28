@@ -15,6 +15,7 @@ describe('API contract helpers', () => {
     expect(apiErrorName(httpError(403, '<html>Forbidden</html>'))).toBeNull();
     expect(apiErrorName(new Error('x'))).toBeNull();
   });
+
   it('turns 429 Retry-After into a readable wait', () => {
     const limited = httpError(429, { errorName: 'RATE_LIMITED' }, { 'Retry-After': '42' });
     expect(retryAfterSeconds(limited)).toBe(42);
@@ -23,6 +24,7 @@ describe('API contract helpers', () => {
       .toBe('Troppi tentativi. Riprova tra 60 minuti.');
     expect(commonAuthErrorMessage(httpError(429))).toBe('Troppi tentativi. Attendi qualche minuto e riprova.');
   });
+
   it('describes network, unavailable and timeout errors but leaves domain errors to the page', () => {
     expect(commonAuthErrorMessage(httpError(0))).toContain('non raggiungibile');
     expect(commonAuthErrorMessage(httpError(503))).toContain('non disponibile');
@@ -30,6 +32,7 @@ describe('API contract helpers', () => {
     expect(commonAuthErrorMessage(httpError(503, { errorName: 'EMAIL_DELIVERY_FAILED' }))).toBeNull();
     expect(commonAuthErrorMessage(httpError(400, { errorName: 'INVALID_PASSWORD_RESET_TOKEN' }))).toBeNull();
   });
+
   it('mirrors @NotBlank and @MaxUtf8Bytes(72)', () => {
     expect(notBlank(new FormControl('   '))).toEqual({ blank: true });
     expect(notBlank(new FormControl(''))).toBeNull();
@@ -40,6 +43,7 @@ describe('API contract helpers', () => {
     // 37 caratteri "è" = 74 byte: il server li rifiuta anche se sono meno di 72 caratteri.
     expect(max(new FormControl('è'.repeat(37)))).not.toBeNull();
   });
+
   it('rejects a whitespace-only movement title with the form validators', () => {
     // Titolo del form movimenti (movement-list.ts): required + minLength(3) + maxLength(15) + notBlank.
     const title = (value: string) =>
@@ -57,6 +61,7 @@ describe('API contract helpers', () => {
     expect(title('Spesa casa 2026').valid).toBe(true);
     expect(title('Spesa casa 2026!').invalid).toBe(true);
   });
+
   it('labels every backend category', () => {
     expect(categoryLabel('groceries')).toBe('Alimentari');
     expect(categoryLabel('salary')).toBe('Stipendio');

@@ -1,5 +1,5 @@
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { FormControl } from '@angular/forms';
+import { FormControl, Validators } from '@angular/forms';
 import { TimeoutError } from 'rxjs';
 import { apiErrorName, commonAuthErrorMessage, retryAfterSeconds } from './api-error';
 import { categoryLabel } from './categories';
@@ -42,6 +42,24 @@ describe('API contract helpers', () => {
     expect(max(new FormControl('a'.repeat(73)))).toEqual({ maxUtf8Bytes: { max: 72, actual: 73 } });
     // 37 caratteri "è" = 74 byte: il server li rifiuta anche se sono meno di 72 caratteri.
     expect(max(new FormControl('è'.repeat(37)))).not.toBeNull();
+  });
+
+  it('rejects a whitespace-only movement title with the form validators', () => {
+    // Titolo del form movimenti (movement-list.ts): required + minLength(3) + maxLength(15) + notBlank.
+    const title = (value: string) =>
+      new FormControl(value, {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(15),
+          notBlank,
+        ],
+      });
+    expect(title('   ').invalid).toBe(true);
+    expect(title('   ').errors).toEqual({ blank: true });
+    expect(title('Spesa casa 2026').valid).toBe(true);
+    expect(title('Spesa casa 2026!').invalid).toBe(true);
   });
 
   it('labels every backend category', () => {

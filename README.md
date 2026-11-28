@@ -1,5 +1,11 @@
 # Expense Tracker — Frontend Angular
 
+## English overview
+
+An Angular frontend for tracking personal expenses and income. It includes a balance dashboard, searchable and filterable transactions, and account management. The frontend uses a Spring Boot API backed by PostgreSQL.
+
+[Try Expense Tracker](https://gestionale-spese.vercel.app/) · [Spring Boot API](https://github.com/fabiozagaria/expense-tracker-api) · [Local setup](#avvio-locale)
+
 ![Versione](https://img.shields.io/badge/versione-1.2.0-blue)
 ![Stato](https://img.shields.io/badge/progetto-concluso-success)
 

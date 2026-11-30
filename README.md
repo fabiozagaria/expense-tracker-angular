@@ -22,7 +22,7 @@ Applicazione full stack per gestire spese ed entrate personali, con autenticazio
 
 - [Applicazione online](https://gestionale-spese.vercel.app/)
 - [Backend Spring Boot](https://github.com/fabiozagaria/expense-tracker-api)
-- [Portfolio](https://fabio-zagaria-portfolio.vercel.app/)
+- [Portfolio](https://fabiozagaria.com/)
 - [GitHub di Fabio Zagaria](https://github.com/fabiozagaria)
 
 ## Funzionalità
@@ -188,4 +188,4 @@ Il cambio dei manifest non crea automaticamente un tag Git o una GitHub Release.
 
 **Fabio Zagaria · fabiozagariadev** — Junior Backend Developer con competenze full stack.
 
-[Portfolio](https://fabio-zagaria-portfolio.vercel.app/) · [GitHub](https://github.com/fabiozagaria)
+[Portfolio](https://fabiozagaria.com/) · [GitHub](https://github.com/fabiozagaria)

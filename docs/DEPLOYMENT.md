@@ -44,6 +44,7 @@ In locale resta SMTP/Mailpit. La demo non invia email e blocca la registrazione.
 - Test backend con PostgreSQL (Testcontainers) e test Angular, più build production.
 - Render avviato senza errori, TLS verso il database verificato e nome pubblico corretto nelle rewrites.
 - Nel browser: Prova la demo, elenco/modifica/eliminazione spese, inserimento entrate, riepilogo.
+- Per modifiche alla dashboard, eseguire `npm run test:dashboard-layout` dopo la build: la verifica Chromium non usa dati della demo.
 - Reload pagina, refresh dopo scadenza JWT, logout, riutilizzo del refresh revocato.
 - POST auth da origine non autorizzata o senza Origin rifiutata; /users e altri repository non esposti tramite Spring Data REST.
 - Primo accesso dopo sospensione: messaggio di attesa, nessun retry automatico dei POST; se il proxy scade prima del risveglio riprovare manualmente.

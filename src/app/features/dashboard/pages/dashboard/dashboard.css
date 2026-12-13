@@ -65,4 +65,5 @@ h2 { font-weight: 600; letter-spacing: -.6px; font-size: 18px; margin: 7px 0 0; 
   :host ::ng-deep .p-datatable-tbody > tr > td:nth-child(2), :host ::ng-deep .p-datatable-tbody > tr > td:nth-child(3) { display: none; }
   :host ::ng-deep .p-datatable-tbody > tr > td, :host ::ng-deep .p-datatable-thead > tr > th { padding-inline: 16px; }
   .movement-name { gap: 8px; }.movement-name strong, .movement-name a { font-size: 12px; }
+  .movement-name > div { min-width: 0; overflow-wrap: anywhere; }
 }

@@ -174,6 +174,13 @@ Esiti del **25 ottobre 2026**:
 
 I test non certificano tutti i casi limite né sostituiscono una verifica browser completa. Restano il controllo visivo sistematico desktop/mobile nei due temi, il percorso integrale nel browser locale con Angular e Mailpit (la prova reale del reset password con email vera è stata confermata dal proprietario il 10 novembre 2026). Queste verifiche non richiedono nuove funzionalità.
 
+### Verifica della dashboard mobile
+
+Dopo `npm run build`, installa Chromium con `npx playwright install chromium`
+ed esegui `npm run test:dashboard-layout`. Il test usa dati fittizi, non
+chiama il backend e controlla che titoli lunghi e importi grandi restino
+leggibili nella tabella a 360 e 390 px, con un controllo desktop, in entrambi i temi.
+
 ## Versioning e manutenzione
 
 Prima versione funzionalmente conclusa: **1.0.0**, riferimento **25 ottobre 2026**. Versioni correnti: frontend **1.1.0**, backend **1.1.0**.

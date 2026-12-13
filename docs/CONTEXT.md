@@ -149,3 +149,11 @@ Il caricamento di navigazione usa un pannello centrato nella viewport desktop/mo
 ## Attesa autenticazione — 16 novembre 2026
 
 Il pannello centrale condiviso `LoadingPanel` è collegato anche agli stati locali di login, avvio demo e registrazione. Durante il risveglio del backend mostra una nota sui possibili 2–3 minuti di attesa. Rimane visibile durante i retry health e il POST finale; successo, errore, timeout e uscita dalla pagina terminano lo stato. Il pannello di navigazione prende il posto di quello auth durante un cambio route. Nessuna ripetizione automatica dei POST aggiunta. Verifica locale: 120 test e build production riusciti, con gli avvisi di budget già noti.
+
+## Importi nella dashboard mobile
+
+Fino a 700 px, il titolo di un movimento può andare a capo anche se non
+contiene spazi, mentre l’importo resta su una riga. La modifica è limitata a
+**Ultimi movimenti**: non cambia né il riepilogo spese né il contratto API.
+Il controllo Chromium `npm run test:dashboard-layout` misura la tabella e il
+testo dell’importo, non soltanto l’overflow della pagina.

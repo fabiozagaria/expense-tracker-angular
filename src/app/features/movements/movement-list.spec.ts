@@ -28,6 +28,53 @@ describe('Movement lists', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Nessun movimento trovato');
   });
+  it('pages with submitted filters until a new search or reset starts at page zero', () => {
+    const list = TestBed.createComponent(MovementList).componentInstance;
+    const applied = {month: '2026-01', query: 'rent', order: 'oldest'};
+    const draft = {month: '2026-02', query: 'salary', order: 'newest'};
+    const check = (page: number, filters: typeof applied) => {
+      const search = http.expectOne(r => r.url === `${base}/search`);
+      expect(search.request.params.get('page')).toBe(String(page));
+      for (const [key, value] of Object.entries(filters)) {
+        expect(search.request.params.get(key)).toBe(value);
+      }
+      search.flush({content: [], number: page, size: 10, totalElements: 25, totalPages: 3});
+    };
+    const defaults = {month: '', query: '', order: 'newest'};
+    check(0, defaults);
+    list['filters'].setValue(applied);
+    list['reload']();
+    check(0, applied);
+    list['filters'].setValue(draft);
+    list['reload'](1);
+    check(1, applied);
+    list['reload'](0);
+    check(0, applied);
+    list['reload']();
+    check(0, draft);
+    list['reset']();
+    check(0, defaults);
+  });
+  it('refreshes after saving and deleting even when the draft query is invalid', () => {
+    const list = TestBed.createComponent(MovementList).componentInstance;
+    const item = {id: 7, title: 'Stipendio', amount: 1200, category: 'salary', description: null, date: '2025-01-01'};
+    const page = {content: [item], number: 0, size: 10, totalElements: 1, totalPages: 1};
+    const search = () => http.expectOne(r => r.url === `${base}/search` && r.params.get('query') === 'salary');
+    http.expectOne(r => r.url === `${base}/search`).flush(page);
+    list['filters'].patchValue({query: 'salary'});
+    list['reload']();
+    search().flush(page);
+    list['filters'].patchValue({query: 'x'.repeat(101)});
+    list['reload']();
+    http.expectNone(r => r.url === `${base}/search`);
+    list['edit'](item);
+    list['save']();
+    http.expectOne({method: 'PUT', url: `${base}/7`}).flush(item);
+    search().flush(page);
+    list['remove'](7);
+    http.expectOne({method: 'DELETE', url: `${base}/7`}).flush({});
+    search().flush({...page, content: [], totalElements: 0});
+  });
   it('keeps edits after server failure and reloads after successful deletion', () => {
     const fixture = TestBed.createComponent(MovementList);
     const item = {id: 7, title: 'Stipendio', amount: 1200, category: 'salary', description: null, date: '2026-01-01'};

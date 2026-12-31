@@ -1,5 +1,7 @@
 # Contesto tecnico — Expense Tracker Frontend
 
+In `MovementList`, il form contiene la bozza. `Filtra` e `Azzera` aggiornano la copia dei filtri applicati e richiedono la pagina 0. La paginazione e il ricaricamento dopo una modifica o eliminazione usano questa copia anche se la bozza è incompleta. Le richieste di ricerca passano dallo stesso `switchMap`.
+
 ## Stato corrente — 19 novembre 2026
 
 **Versione corrente 1.2.0** (backend compatibile 1.2.0 o successivo; online il backend 1.3.0). Questa sezione e il README descrivono lo stato attuale; le note successive conservano la cronologia e possono descrivere stati superati.

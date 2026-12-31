@@ -1,0 +1,56 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: ['ci/validate-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Frontend acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout maintainer acceptance tests for PRs
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .trusted-base
+          persist-credentials: false
+      - name: Copy maintainer test into Angular test suite
+        shell: bash
+        run: |
+          set -eu
+          policy=.github/ci/movement-list-policy.spec.ts
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            policy=".trusted-base/$policy"
+          fi
+          cp "$policy" src/app/features/movements/movement-list-policy.spec.ts
+          rm -rf .trusted-base
+      - name: Setup Node 22
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run unit and acceptance tests
+        run: npm test -- --watch=false
+      - name: Production build
+        run: npm run build

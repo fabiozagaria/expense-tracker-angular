@@ -20,6 +20,8 @@ Il perimetro funzionale è completato. Sono possibili correzioni di bug, refacto
 
 Applicazione full stack per gestire spese ed entrate personali, con autenticazione, verifica email, dashboard e liste modificabili con ricerca, filtri e paginazione.
 
+Nelle liste dei movimenti, **Filtra** applica i valori inseriti e **Azzera** ripristina i valori predefiniti. Entrambi ripartono dalla prima pagina. Cambiare pagina, salvare o eliminare un movimento mantiene gli ultimi filtri applicati.
+
 - [Applicazione online](https://gestionale-spese.vercel.app/)
 - [Backend Spring Boot](https://github.com/fabiozagaria/expense-tracker-api)
 - [Portfolio](https://fabio-zagaria-portfolio.vercel.app/)

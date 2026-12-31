@@ -44,18 +44,27 @@ export class MovementList {
     category: new FormControl('', {nonNullable: true, validators: Validators.required}),
     date: new FormControl('', {nonNullable: true, validators: [Validators.required, c => c.value && c.value > this.today ? { future: true } : null]}),
   });
+  private appliedFilters = this.filters.getRawValue();
   private readonly pages = new Subject<number>();
   constructor() {
     this.pages.pipe(switchMap(page => {
       this.loading.set(true); this.error.set(''); this.result.set(null);
-      return this.api.search(this.kind, { ...this.filters.getRawValue(), page, size: 10 }).pipe(
+      return this.api.search(this.kind, { ...this.appliedFilters, page, size: 10 }).pipe(
         catchError(() => { this.error.set('Caricamento non riuscito. Riprova.'); return of(null); }),
         finalize(() => this.loading.set(false))
       );
     }), takeUntilDestroyed(this.destroyRef)).subscribe(result => { this.result.set(result); });
     this.reload();
   }
-  protected reload(page = 0) { if (!this.busy() && this.filters.valid) this.pages.next(page); }
+  protected reload(page?: number) {
+    if (this.busy()) return;
+    // Only a submitted search replaces the filters used for paging and refreshes.
+    if (page === undefined) {
+      if (!this.filters.valid) return;
+      this.appliedFilters = this.filters.getRawValue();
+    }
+    this.pages.next(page ?? 0);
+  }
   protected reset() { this.filters.reset({ month: '', query: '', order: 'newest' }); this.reload(); }
   protected edit(item: Movement) { this.deleting.set(null); this.error.set(''); this.editing.set(item); this.form.reset({ ...item, description: item.description ?? '' }); }
   protected save() {
@@ -64,7 +73,7 @@ export class MovementList {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.busy.set(true); this.error.set('');
     this.api.update(this.kind, {id: item.id, ...this.form.getRawValue()}).pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.busy.set(false))).subscribe({
-      next: () => { this.editing.set(null); this.busy.set(false); this.reload(); },
+      next: () => { this.editing.set(null); this.busy.set(false); this.pages.next(0); },
       error: () => this.error.set('Modifica non salvata. Controlla i campi e riprova.'),
     });
   }
@@ -72,7 +81,7 @@ export class MovementList {
     if (this.busy()) return;
     this.busy.set(true); this.error.set('');
     this.api.remove(this.kind, id).pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.busy.set(false))).subscribe({
-      next: () => { this.deleting.set(null); this.busy.set(false); this.reload(); },
+      next: () => { this.deleting.set(null); this.busy.set(false); this.pages.next(0); },
       error: () => this.error.set('Eliminazione non riuscita. Riprova.'),
     });
   }
